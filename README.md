@@ -31,7 +31,8 @@ portfolio/
 ├── js/
 │   └── main.js       # 상태 관리 + 이벤트 + API 연동
 ├── images/
-│   └── profile.svg   # 프로필 이미지
+│   ├── profile.jpg   # 프로필 사진
+│   └── screenshot-*.png  # 제출용 스크린샷
 └── README.md
 ```
 
