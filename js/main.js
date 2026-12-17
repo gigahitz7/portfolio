@@ -62,6 +62,7 @@ const formatDate = (iso) => new Date(iso).toLocaleDateString('ko-KR');
 /* =========================================================
    [흐름 1] 다크 모드: 클릭 → state.theme 변경 → renderTheme
    ========================================================= */
+// 초기 테마 우선순위: ① localStorage 저장값 → ② 시스템 다크 모드 설정 → ③ light
 const getInitialTheme = () => {
   const saved = localStorage.getItem(THEME_KEY);
   if (saved === 'light' || saved === 'dark') return saved;
@@ -194,6 +195,7 @@ const renderProjects = () => {
   const { status, items, errorMessage, filter } = state.projects;
   gridEl.innerHTML = '';
 
+  // status 하나만 보고 어떤 화면을 그릴지 결정한다 (상태 → 렌더링)
   if (status === 'loading') {
     statusEl.innerHTML = `
       <div class="status-box">
@@ -225,9 +227,11 @@ const fetchProjects = async () => {
   try {
     const response = await fetch(API_URL);
 
+    // [에러 ①] 인증 없는 GitHub API는 시간당 60회 제한 → 초과 시 403
     if (response.status === 403) {
       throw new Error('GitHub API 요청 한도(시간당 60회)를 초과했습니다. 잠시 후 다시 시도해 주세요.');
     }
+    // [에러 ②] 그 밖의 HTTP 오류 (404, 500 등)
     if (!response.ok) {
       throw new Error(`요청 실패 (HTTP ${response.status})`);
     }
@@ -236,16 +240,20 @@ const fetchProjects = async () => {
     const repos = data.filter(({ fork }) => !fork); // 포크한 저장소는 제외
 
     if (repos.length === 0) {
+      // [빈 상태] 요청은 성공했지만 보여 줄 저장소가 없음
       setProjectsState({ status: 'empty', items: [] });
     } else {
+      // [성공 상태] 카드 목록 렌더링 (필터는 All로 초기화)
       setProjectsState({ status: 'success', items: repos, filter: 'All' });
     }
   } catch (error) {
+    // [에러 상태] 403(요청 한도 초과) / 기타 HTTP 오류 / 네트워크 오류 모두 여기로 모임
     setProjectsState({ status: 'error', errorMessage: error.message });
   }
 };
 
 // 동적으로 생기는 버튼(재시도/필터)은 이벤트 위임으로 처리
+// → innerHTML로 버튼이 다시 만들어져도 부모에 건 리스너 1개가 계속 동작 (재연결 불필요)
 statusEl.addEventListener('click', (event) => {
   if (event.target.closest('#retry-btn')) fetchProjects();
 });
