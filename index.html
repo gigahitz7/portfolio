@@ -29,6 +29,7 @@
       <div class="nav__actions">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">
           <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+          <span class="theme-toggle__badge" aria-hidden="true">AUTO</span>
         </button>
         <button type="button" class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
           <span class="hamburger__bar"></span>
@@ -130,7 +131,7 @@
         <form class="contact__form" id="contact-form" novalidate>
           <div class="form-group">
             <label for="name">이름</label>
-            <input type="text" id="name" name="name" placeholder="홍길동" autocomplete="name">
+            <input type="text" id="name" name="name" placeholder="홍길동 (2자 이상)" autocomplete="name">
             <p class="form-error" id="name-error" aria-live="polite"></p>
           </div>
           <div class="form-group">
@@ -140,11 +141,16 @@
           </div>
           <div class="form-group">
             <label for="message">메시지</label>
-            <textarea id="message" name="message" rows="5" placeholder="하고 싶은 말을 남겨 주세요."></textarea>
+            <textarea id="message" name="message" rows="5" placeholder="하고 싶은 말을 남겨 주세요. (10자 이상)"></textarea>
             <p class="form-error" id="message-error" aria-live="polite"></p>
           </div>
-          <button type="submit" class="btn btn--primary btn--block">Send</button>
-          <p class="form-success" id="form-success" aria-live="polite"></p>
+          <!-- 스팸 방지용 숨은 칸: 사람은 보지 못하고 봇만 채운다 -->
+          <div class="form-honeypot" aria-hidden="true">
+            <label for="honey">이 칸은 비워 두세요</label>
+            <input type="text" id="honey" name="_honey" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit" class="btn btn--primary btn--block" id="contact-submit">Send</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
