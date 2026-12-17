@@ -12,7 +12,9 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- ===== Header / Navigation ===== -->
+  <!-- ===== Header / Navigation =====
+       header: 모든 화면 상단에 반복되는 소개·탐색 영역
+       nav   : 섹션 이동용 주요 링크 묶음 (스크린리더 랜드마크) -->
   <header class="header" id="header">
     <nav class="nav" aria-label="주 메뉴">
       <a href="#hero" class="nav__logo">HoYoung<span class="accent">.</span></a>
@@ -37,8 +39,10 @@
     </nav>
   </header>
 
+  <!-- main: 페이지의 핵심 본문. 한 페이지에 한 번만 사용 -->
   <main>
-    <!-- ===== Hero ===== -->
+    <!-- ===== Hero =====
+         section: 제목을 가진 독립 주제 단위 + 앵커 링크(#hero)의 목적지. 페이지의 유일한 h1 -->
     <section class="hero" id="hero">
       <div class="container hero__inner">
         <p class="hero__greeting">Hello!</p>
@@ -54,7 +58,8 @@
       </div>
     </section>
 
-    <!-- ===== About ===== -->
+    <!-- ===== About =====
+         article: 자기소개 글은 떼어 내도 의미가 완결되는 콘텐츠 -->
     <section class="section about reveal" id="about">
       <div class="container">
         <h2 class="section__title">About Me</h2>
@@ -102,7 +107,8 @@
       </div>
     </section>
 
-    <!-- ===== Projects (GitHub API) ===== -->
+    <!-- ===== Projects (GitHub API) =====
+         카드 하나하나는 JS가 <article>로 생성 (독립적인 저장소 정보) -->
     <section class="section projects reveal" id="projects">
       <div class="container">
         <h2 class="section__title">Projects</h2>
@@ -116,7 +122,8 @@
       </div>
     </section>
 
-    <!-- ===== Contact ===== -->
+    <!-- ===== Contact =====
+         form + label(for) ↔ input(id) 연결: 라벨 클릭 시 입력칸 포커스, 스크린리더가 이름을 읽음 -->
     <section class="section contact reveal" id="contact">
       <div class="container">
         <h2 class="section__title">Contact</h2>
@@ -143,7 +150,8 @@
     </section>
   </main>
 
-  <!-- ===== Footer ===== -->
+  <!-- ===== Footer =====
+       footer: 저작권·소셜 링크 등 마무리 정보 -->
   <footer class="footer">
     <div class="container footer__inner">
       <p>&copy; <span id="year">2026</span> 진호영. All rights reserved.</p>
