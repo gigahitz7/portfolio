@@ -217,7 +217,28 @@ button, input, textarea { font: inherit; }
   transition: transform var(--transition), background-color var(--transition);
 }
 
+.theme-toggle { position: relative; }
 .theme-toggle:hover { transform: rotate(20deg); }
+
+/* 시스템 설정을 따르는 중일 때만 보이는 AUTO 배지 */
+.theme-toggle__badge {
+  position: absolute;
+  right: -6px;
+  bottom: -4px;
+  padding: 0 4px;
+  border-radius: 6px;
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 0.55rem;
+  font-weight: 700;
+  line-height: 1.5;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.theme-toggle__badge.show { opacity: 1; transform: scale(1); }
+[data-theme="dark"] .theme-toggle__badge { color: #0b1120; }
 
 /* 햄버거 버튼 */
 .hamburger {
@@ -419,6 +440,8 @@ button, input, textarea { font: inherit; }
 .projects__status:empty { display: none; }
 .status-box { padding: var(--space-lg) var(--space-sm); }
 .status-box p { margin-bottom: var(--space-sm); }
+.status-box--error .status-detail { font-size: var(--fs-sm); }
+.status-box--error strong { color: var(--color-error); }
 
 .spinner {
   width: 40px;
@@ -469,7 +492,18 @@ button, input, textarea { font: inherit; }
 .form-group.invalid textarea { border-color: var(--color-error); }
 
 .form-error { min-height: 1.2em; font-size: var(--fs-sm); color: var(--color-error); }
-.form-success { margin-top: var(--space-sm); text-align: center; font-weight: 700; color: var(--color-success); }
+.form-status { margin-top: var(--space-sm); text-align: center; font-weight: 700; color: var(--color-success); }
+.form-status--error { color: var(--color-error); }
+.btn:disabled { opacity: 0.6; cursor: progress; transform: none; box-shadow: none; }
+
+/* 스팸 방지 숨은 칸: 화면 밖으로 보내 사람에게는 보이지 않게 */
+.form-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 
 /* =========================================================
    9. Footer / Scroll Top
