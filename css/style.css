@@ -316,6 +316,54 @@ button, input, textarea { font: inherit; }
 .skill-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
 .skill-card__icon { font-size: 1.4rem; }
 
+/* "AI를 통한 무궁무진한 잠재력의 개발자" 배지 */
+.skill-card--featured {
+  grid-column: 1 / -1;
+  gap: var(--space-sm);
+  color: #fff;
+  background: linear-gradient(120deg, #2563eb, #7c3aed, #06b6d4);
+  background-size: 200% 200%;
+  animation: shimmer 6s ease infinite;
+}
+
+.skill-card__icon--infinity {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.18);
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.skill-card__body { display: flex; flex-direction: column; line-height: 1.4; }
+.skill-card__title { font-size: var(--fs-lg); font-weight: 900; }
+.skill-card__sub { font-size: var(--fs-sm); opacity: 0.9; }
+
+.loading-dots::after {
+  content: '';
+  animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes shimmer { 50% { background-position: 100% 50%; } }
+@keyframes pulse { 50% { transform: scale(1.15); box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.12); } }
+@keyframes dots {
+  0% { content: ''; }
+  25% { content: '.'; }
+  50% { content: '..'; }
+  75% { content: '...'; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-card--featured,
+  .skill-card__icon--infinity,
+  .loading-dots::after { animation: none; }
+}
+
 /* =========================================================
    7. Projects (Grid: auto-fit + minmax)
    ========================================================= */
